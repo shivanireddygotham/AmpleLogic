@@ -1,0 +1,104 @@
+db.patients.insertOne({
+  patientId: 1,
+  name: "Anita Sharma",
+  age: 32,
+  phone: "9876543210"
+})
+
+db.patients.insertOne({
+  patientId: 2,
+  name: "Rahul Verma",
+  age: 40,
+  phone: "9123456780"
+})
+
+db.patients.find()
+
+db.doctors.insertOne({
+  doctorId: 105,
+  name: "Dr Mehta",
+  specialty: "Cardiology",
+  clinicId: 1
+})
+
+db.doctors.insertOne({
+  doctorId: 106,
+  name: "Dr Rao",
+  specialty: "Neurology",
+  clinicId: 1
+})
+
+db.doctors.find()
+
+db.clinics.insertOne({
+  clinicId: 1,
+  clinicName: "City Care Hospital",
+  location: "Bangalore"
+})
+
+db.clinics.find()
+
+db.appointments.insertOne({
+  appointmentId: 5001,
+  patientId: 1,
+  doctorId: 105,
+  date: "2026-01-30",
+  timeSlot: "10:00 AM",
+  status: "Booked"
+})
+
+db.appointments.insertOne({
+  appointmentId: 5002,
+  patientId: 2,
+  doctorId: 106,
+  date: "2026-02-01",
+  timeSlot: "11:00 AM",
+  status: "Booked"
+})
+
+db.appointments.find()
+
+db.appointments.updateOne(
+  { appointmentId: 5001 },
+  { $set: { status: "Cancelled" } }
+)
+
+db.medical_history.insertOne({
+  patientId: 1,
+  doctorId: 105,
+  diagnosis: "High BP",
+  prescription: ["Amlodipine"],
+  visitDate: "2026-01-10"
+})
+
+db.medical_history.find({ patientId: 1 })
+
+db.feedback.insertOne({
+  doctorId: 105,
+  patientId: 1,
+  rating: 4.5,
+  comment: "Very professional"
+})
+
+db.feedback.insertOne({
+  doctorId: 105,
+  patientId: 2,
+  rating: 5.0,
+  comment: "Excellent care"
+})
+
+db.feedback.find({ doctorId: 105 })
+
+db.feedback.aggregate([
+  { $match: { doctorId: 105 } },
+  { $group: { _id: "$doctorId", avgRating: { $avg: "$rating" } } }
+])
+
+db.notifications.insertOne({
+  userId: 1,
+  type: "Reminder",
+  message: "Appointment tomorrow at 10 AM",
+  date: new Date()
+})
+
+db.notifications.find({ userId: 1 })
